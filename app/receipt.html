@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Receipt Preview and Print - Restaurant POS System">
+    <title>Receipt | Restaurant POS System</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Internal CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <style>
+        .receipt-paper {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .receipt-content {
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .shop-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .receipt-details {
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+        
+        .receipt-items {
+            border-top: 1px dashed #ddd;
+            border-bottom: 1px dashed #ddd;
+            padding: 10px 0;
+            margin: 10px 0;
+        }
+        
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+        
+        .receipt-total {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #ddd;
+        }
+        
+        .payment-details-box {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .payment-details-box h4 {
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        
+        .receipt-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #ddd;
+            font-size: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+            background: #f8f9fa;
+            flex-wrap: wrap;
+        }
+        
+        @media print {
+            .action-buttons, .sidebar, .top-header, .back-btn {
+                display: none !important;
+            }
+            .receipt-paper {
+                margin: 0;
+                box-shadow: none;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fas fa-utensils"></i>
+                <h2>Restaurant POS</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-cash-register"></i>
+                    <span>POS Terminal</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Menu Items</span>
+                </a>
+                <a href="history.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>Order History</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Receipt Preview</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-arrow-left"></i> Back to POS
+                    </button>
+                </div>
+            </header>
+
+            <div class="receipt-paper">
+                <div class="receipt-content" id="receiptContent">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading receipt...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="printBtn">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+                <button class="btn btn-success" id="whatsappBtn">
+                    <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                </button>
+                <button class="btn btn-secondary" id="downloadBtn">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <div id="notificationToast" class="toast"></div>
+
+    <script src="../storage/db.js"></script>
+    <script src="../storage/schema.js"></script>
+    <script src="../storage/queries.js"></script>
+    <script src="../config/app.config.js"></script>
+    <script src="assets/js/utils/helpers.js"></script>
+    <script src="assets/js/utils/format.js"></script>
+    <script src="assets/js/modules/orders.js"></script>
+    <script src="assets/js/features/receipt.js"></script>
+    <script src="assets/js/features/print.js"></script>
+    <script src="assets/js/features/whatsapp.js"></script>
+    <script src="assets/js/ui/ui.js"></script>
+
+    <script>
+        let currentOrder = null;
+        let settings = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReceipt();
+            setupEventListeners();
+        });
+
+        function loadReceipt() {
+            settings = DatabaseQueries.getSettings();
+            
+            const orderId = localStorage.getItem('currentReceiptOrderId');
+            const savedOrder = localStorage.getItem('currentReceiptOrder');
+            
+            if (savedOrder) {
+                currentOrder = JSON.parse(savedOrder);
+                renderReceipt(currentOrder);
+            } else if (orderId) {
+                currentOrder = DatabaseQueries.getOrderById(orderId);
+                if (currentOrder) {
+                    renderReceipt(currentOrder);
+                } else {
+                    showError();
+                }
+            } else {
+                showError();
+            }
+        }
+
+        function renderReceipt(order) {
+            const currencySymbol = settings.currencySymbol || '₨';
+            
+            let itemsHtml = '';
+            order.items.forEach(item => {
+                itemsHtml += `
+                    <div class="receipt-item">
+                        <span>${item.quantity}x ${escapeHtml(item.name)}</span>
+                        <span>${currencySymbol} ${item.total.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            let paymentHtml = '';
+            if (order.paymentMethod) {
+                paymentHtml = `
+                    <div class="payment-details-box">
+                        <h4><i class="fas fa-credit-card"></i> Payment Details</h4>
+                        <div class="receipt-item">
+                            <span>Payment Method:</span>
+                            <span><strong>${getPaymentMethodName(order.paymentMethod)}</strong></span>
+                        </div>
+                        ${order.cashReceived ? `
+                        <div class="receipt-item">
+                            <span>Cash Received:</span>
+                            <span>${currencySymbol} ${order.cashReceived.toFixed(2)}</span>
+                        </div>
+                        ` : ''}
+                        ${order.changeDue ? `
+                        <div class="receipt-item">
+                            <span>Change Due:</span>
+                            <span>${currencySymbol} ${order.changeDue.toFixed(2)}</span>
+                        </div>
+                        ` : ''}
+                        <div class="receipt-item">
+                            <span>Status:</span>
+                            <span><strong style="color: #27ae60;">Paid</strong></span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const receiptHtml = `
+                <div class="receipt-header">
+                    <div class="shop-name">${escapeHtml(settings.shopName || 'Restaurant POS')}</div>
+                    <div style="font-size: 11px;">${escapeHtml(settings.shopAddress || '')}</div>
+                    <div style="font-size: 11px;">Tel: ${escapeHtml(settings.shopPhone || '')}</div>
+                </div>
+                
+                <div class="receipt-details">
+                    <div><strong>Receipt #:</strong> ${order.receiptNumber || order.id}</div>
+                    <div><strong>Order #:</strong> ${order.orderNumber || order.id}</div>
+                    <div><strong>Date:</strong> ${new Date(order.date).toLocaleString()}</div>
+                    <div><strong>Customer:</strong> ${escapeHtml(order.customerName || 'Walk-in Customer')}</div>
+                    ${order.notes ? `<div><strong>Notes:</strong> ${escapeHtml(order.notes)}</div>` : ''}
+                </div>
+                
+                <div class="receipt-items">
+                    ${itemsHtml}
+                </div>
+                
+                <div class="receipt-total">
+                    <div class="receipt-item">
+                        <span>Subtotal:</span>
+                        <span>${currencySymbol} ${order.subtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="receipt-item">
+                        <span>${settings.taxName || 'GST'} (${settings.taxRate || 0}%):</span>
+                        <span>${currencySymbol} ${(order.tax || 0).toFixed(2)}</span>
+                    </div>
+                    ${order.serviceCharge ? `
+                    <div class="receipt-item">
+                        <span>Service Charge:</span>
+                        <span>${currencySymbol} ${order.serviceCharge.toFixed(2)}</span>
+                    </div>
+                    ` : ''}
+                    <div class="receipt-item" style="font-weight: bold; font-size: 14px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #000;">
+                        <span>TOTAL:</span>
+                        <span>${currencySymbol} ${order.total.toFixed(2)}</span>
+                    </div>
+                </div>
+                
+                ${paymentHtml}
+                
+                <div class="receipt-footer">
+                    <div>${settings.receiptFooter || 'Thank you for your business!'}</div>
+                    <div>Please come again</div>
+                    <div style="margin-top: 8px;">** This is a computer generated receipt **</div>
+                </div>
+            `;
+
+            document.getElementById('receiptContent').innerHTML = receiptHtml;
+        }
+
+        function getPaymentMethodName(method) {
+            const methods = {
+                'cash': 'Cash',
+                'card': 'Credit/Debit Card',
+                'qr': 'QR Code',
+                'online': 'Online Payment'
+            };
+            return methods[method] || method;
+        }
+
+        function setupEventListeners() {
+            document.getElementById('printBtn').addEventListener('click', () => {
+                window.print();
+            });
+
+            document.getElementById('whatsappBtn').addEventListener('click', () => {
+                sendViaWhatsApp();
+            });
+
+            document.getElementById('downloadBtn').addEventListener('click', () => {
+                downloadReceipt();
+            });
+
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                document.querySelector('.sidebar').classList.toggle('open');
+            });
+        }
+
+        function sendViaWhatsApp() {
+            const whatsappNumber = settings.whatsappNumber;
+            if (!whatsappNumber) {
+                uiManager.showToast('Configure WhatsApp number in settings', 'error');
+                return;
+            }
+
+            const message = generateWhatsAppMessage();
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+        }
+
+        function generateWhatsAppMessage() {
+            const currencySymbol = settings.currencySymbol || '₨';
+            let message = `*${settings.shopName || 'Restaurant POS'}*\n`;
+            message += `${'='.repeat(30)}\n`;
+            message += `Receipt #: ${currentOrder.receiptNumber || currentOrder.id}\n`;
+            message += `Date: ${new Date(currentOrder.date).toLocaleString()}\n`;
+            message += `Customer: ${currentOrder.customerName || 'Walk-in Customer'}\n`;
+            message += `${'-'.repeat(30)}\n\n`;
+            
+            currentOrder.items.forEach(item => {
+                message += `${item.quantity}x ${item.name}\n`;
+                message += `   ${currencySymbol} ${item.total.toFixed(2)}\n`;
+            });
+            
+            message += `\n${'-'.repeat(30)}\n`;
+            message += `Subtotal: ${currencySymbol} ${currentOrder.subtotal.toFixed(2)}\n`;
+            message += `Tax (${settings.taxRate || 0}%): ${currencySymbol} ${(currentOrder.tax || 0).toFixed(2)}\n`;
+            message += `${'='.repeat(30)}\n`;
+            message += `*TOTAL: ${currencySymbol} ${currentOrder.total.toFixed(2)}*\n`;
+            message += `${'='.repeat(30)}\n\n`;
+            
+            message += `Payment Method: ${getPaymentMethodName(currentOrder.paymentMethod)}\n`;
+            if (currentOrder.cashReceived) {
+                message += `Cash Received: ${currencySymbol} ${currentOrder.cashReceived.toFixed(2)}\n`;
+                message += `Change Due: ${currencySymbol} ${currentOrder.changeDue.toFixed(2)}\n`;
+            }
+            
+            if (currentOrder.notes) {
+                message += `\nNotes: ${currentOrder.notes}\n`;
+            }
+            
+            message += `\n${settings.receiptFooter || 'Thank you!'}\n`;
+            return message;
+        }
+
+        function downloadReceipt() {
+            const receiptHtml = document.getElementById('receiptContent').innerHTML;
+            const blob = new Blob([receiptHtml], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `receipt_${currentOrder.receiptNumber || currentOrder.id}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            uiManager.showToast('Receipt downloaded', 'success');
+        }
+
+        function showError() {
+            document.getElementById('receiptContent').innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #e74c3c;"></i>
+                    <h3>Receipt Not Found</h3>
+                    <p>No receipt data available</p>
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'" style="margin-top: 20px;">Back to POS</button>
+                </div>
+            `;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Settings - Restaurant POS System">
+    <title>Settings | Restaurant POS System</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fas fa-utensils"></i>
+                <h2>Restaurant POS</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-cash-register"></i>
+                    <span>POS Terminal</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Menu Items</span>
+                </a>
+                <a href="history.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>Order History</span>
+                </a>
+                <a href="settings.html" class="nav-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>System Settings</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-primary" id="saveAllBtn">
+                        <i class="fas fa-save"></i> Save All Settings
+                    </button>
+                </div>
+            </header>
+
+            <div class="settings-tabs">
+                <button class="tab-btn active" data-tab="general"><i class="fas fa-store"></i> General</button>
+                <button class="tab-btn" data-tab="tax"><i class="fas fa-percent"></i> Tax & Charges</button>
+                <button class="tab-btn" data-tab="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <button class="tab-btn" data-tab="printer"><i class="fas fa-print"></i> Printer</button>
+                <button class="tab-btn" data-tab="backup"><i class="fas fa-database"></i> Backup</button>
+            </div>
+
+            <!-- General Tab -->
+            <div class="tab-content active" id="generalTab">
+                <div class="settings-card">
+                    <h3><i class="fas fa-store"></i> Shop Information</h3>
+                    <div class="form-group">
+                        <label>Shop Name</label>
+                        <input type="text" id="shopName" placeholder="Enter shop name">
+                    </div>
+                    <div class="form-group">
+                        <label>Shop Address</label>
+                        <textarea id="shopAddress" rows="3" placeholder="Enter shop address"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="shopPhone" placeholder="+92 300 1234567">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="shopEmail" placeholder="info@restaurant.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Receipt Footer Message</label>
+                        <textarea id="receiptFooter" rows="2" placeholder="Thank you for your business!"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Tab -->
+            <div class="tab-content" id="taxTab">
+                <div class="settings-card">
+                    <h3><i class="fas fa-percent"></i> Tax Settings</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tax Rate (%)</label>
+                            <input type="number" id="taxRate" step="0.01" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Tax Name</label>
+                            <input type="text" id="taxName" placeholder="GST">
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-card">
+                    <h3><i class="fas fa-coins"></i> Service Charges</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Service Charge (%)</label>
+                            <input type="number" id="serviceChargeRate" step="0.01" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Service Charge Name</label>
+                            <input type="text" id="serviceChargeName" placeholder="Service Charge">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Tab -->
+            <div class="tab-content" id="whatsappTab">
+                <div class="settings-card">
+                    <h3><i class="fab fa-whatsapp"></i> WhatsApp Integration</h3>
+                    <div class="form-group">
+                        <label>WhatsApp Business Number</label>
+                        <input type="tel" id="whatsappNumber" placeholder="923001234567">
+                        <small>Include country code without + (e.g., 923001234567)</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Auto-send Receipt</label>
+                        <select id="autoSendWhatsapp">
+                            <option value="0">Disabled</option>
+                            <option value="1">Enabled</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Printer Tab -->
+            <div class="tab-content" id="printerTab">
+                <div class="settings-card">
+                    <h3><i class="fas fa-print"></i> Printer Configuration</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Printer Type</label>
+                            <select id="printerType">
+                                <option value="thermal">Thermal Printer (58mm)</option>
+                                <option value="standard">Standard Printer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Auto Print</label>
+                            <select id="autoPrint">
+                                <option value="0">Disabled</option>
+                                <option value="1">Enabled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="testPrintBtn"><i class="fas fa-print"></i> Test Print</button>
+                </div>
+            </div>
+
+            <!-- Backup Tab -->
+            <div class="tab-content" id="backupTab">
+                <div class="settings-card">
+                    <h3><i class="fas fa-database"></i> Data Management</h3>
+                    <div class="form-row">
+                        <button class="btn btn-primary" id="backupBtn"><i class="fas fa-download"></i> Backup Data</button>
+                        <button class="btn btn-secondary" id="restoreBtn"><i class="fas fa-upload"></i> Restore Data</button>
+                        <button class="btn btn-danger" id="clearDataBtn"><i class="fas fa-trash"></i> Clear All Data</button>
+                    </div>
+                    <p class="warning-text" style="margin-top:15px; color:#e74c3c;"><i class="fas fa-exclamation-triangle"></i> Warning: Clear data action cannot be undone!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="notificationToast" class="toast"></div>
+
+    <script src="../storage/db.js"></script>
+    <script src="../storage/schema.js"></script>
+    <script src="../storage/queries.js"></script>
+    <script src="../config/app.config.js"></script>
+    <script src="assets/js/utils/helpers.js"></script>
+    <script src="assets/js/utils/format.js"></script>
+    <script src="assets/js/ui/ui.js"></script>
+
+    <script>
+        let settings = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettings();
+            setupEventListeners();
+            setupTabs();
+        });
+
+        function loadSettings() {
+            settings = DatabaseQueries.getSettings();
+            
+            document.getElementById('shopName').value = settings.shopName || '';
+            document.getElementById('shopAddress').value = settings.shopAddress || '';
+            document.getElementById('shopPhone').value = settings.shopPhone || '';
+            document.getElementById('shopEmail').value = settings.shopEmail || '';
+            document.getElementById('receiptFooter').value = settings.receiptFooter || 'Thank you for your business!';
+            document.getElementById('taxRate').value = settings.taxRate || 0;
+            document.getElementById('taxName').value = settings.taxName || 'GST';
+            document.getElementById('serviceChargeRate').value = settings.serviceChargeRate || 0;
+            document.getElementById('serviceChargeName').value = settings.serviceChargeName || 'Service Charge';
+            document.getElementById('whatsappNumber').value = settings.whatsappNumber || '';
+            document.getElementById('autoSendWhatsapp').value = settings.autoSendWhatsapp ? '1' : '0';
+            document.getElementById('printerType').value = settings.printerType || 'thermal';
+            document.getElementById('autoPrint').value = settings.autoPrint ? '1' : '0';
+        }
+
+        function setupEventListeners() {
+            document.getElementById('saveAllBtn').addEventListener('click', saveAllSettings);
+            document.getElementById('testPrintBtn').addEventListener('click', testPrint);
+            document.getElementById('backupBtn').addEventListener('click', backupData);
+            document.getElementById('restoreBtn').addEventListener('click', restoreData);
+            document.getElementById('clearDataBtn').addEventListener('click', clearAllData);
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                document.querySelector('.sidebar').classList.toggle('open');
+            });
+        }
+
+        function setupTabs() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}Tab`).classList.add('active');
+                });
+            });
+        }
+
+        function saveAllSettings() {
+            const newSettings = {
+                shopName: document.getElementById('shopName').value,
+                shopAddress: document.getElementById('shopAddress').value,
+                shopPhone: document.getElementById('shopPhone').value,
+                shopEmail: document.getElementById('shopEmail').value,
+                receiptFooter: document.getElementById('receiptFooter').value,
+                taxRate: parseFloat(document.getElementById('taxRate').value) || 0,
+                taxName: document.getElementById('taxName').value,
+                serviceChargeRate: parseFloat(document.getElementById('serviceChargeRate').value) || 0,
+                serviceChargeName: document.getElementById('serviceChargeName').value,
+                whatsappNumber: document.getElementById('whatsappNumber').value,
+                autoSendWhatsapp: document.getElementById('autoSendWhatsapp').value === '1',
+                printerType: document.getElementById('printerType').value,
+                autoPrint: document.getElementById('autoPrint').value === '1',
+                lastUpdated: new Date().toISOString()
+            };
+            
+            DatabaseQueries.saveSettings(newSettings);
+            settings = newSettings;
+            uiManager.showToast('Settings saved successfully', 'success');
+        }
+
+        function testPrint() {
+            const testOrder = {
+                id: Date.now(),
+                receiptNumber: 'TEST-001',
+                date: new Date().toISOString(),
+                customerName: 'Test Customer',
+                items: [{ name: 'Test Item', quantity: 1, price: 100, total: 100 }],
+                subtotal: 100,
+                tax: 10,
+                total: 110,
+                paymentMethod: 'cash'
+            };
+            
+            localStorage.setItem('currentReceiptOrder', JSON.stringify(testOrder));
+            window.open('receipt.html', '_blank');
+        }
+
+        function backupData() {
+            const backup = db.exportBackup();
+            const backupStr = JSON.stringify(backup, null, 2);
+            const blob = new Blob([backupStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `pos_backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            uiManager.showToast('Backup created', 'success');
+        }
+
+        function restoreData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    try {
+                        const backup = JSON.parse(evt.target.result);
+                        db.importBackup(backup);
+                        uiManager.showToast('Data restored. Refresh page.', 'success');
+                        setTimeout(() => location.reload(), 2000);
+                    } catch (error) {
+                        uiManager.showToast('Invalid backup file', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        function clearAllData() {
+            if (confirm('WARNING: This will delete ALL data! Type "DELETE" to confirm.')) {
+                const confirmText = prompt('Type "DELETE" to confirm:');
+                if (confirmText === 'DELETE') {
+                    db.clearAllData();
+                    uiManager.showToast('All data cleared. Page will refresh.', 'success');
+                    setTimeout(() => location.reload(), 2000);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+/* Restaurant POS System - Responsive Styles */
+/* Mobile-first responsive design */
+
+/* Tablet (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+    .pos-grid {
+        grid-template-columns: 1fr 380px;
+        gap: 1rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+    
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+}
+
+/* Mobile (480px - 768px) */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .pos-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .cart-section {
+        position: static;
+        margin-top: 1rem;
+    }
+    
+    .top-header {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .header-left {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .header-left h1 {
+        font-size: 1.25rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        max-height: 50vh;
+    }
+    
+    .menu-item {
+        padding: 0.75rem;
+    }
+    
+    .menu-item i {
+        font-size: 1.5rem;
+    }
+    
+    .menu-item h4 {
+        font-size: 0.8rem;
+    }
+    
+    .cart-items-container {
+        max-height: 35vh;
+    }
+    
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .analytics-card {
+        padding: 1rem;
+    }
+    
+    .card-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .card-info p {
+        font-size: 1.25rem;
+    }
+    
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-container {
+        padding: 1rem;
+    }
+    
+    .table-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .table-actions {
+        flex-direction: column;
+    }
+    
+    .table-actions input,
+    .btn-export {
+        width: 100%;
+    }
+    
+    .orders-table th,
+    .orders-table td {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .settings-tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 0.5rem;
+    }
+    
+    .tab-btn {
+        white-space: nowrap;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .products-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-card {
+        max-width: 100%;
+    }
+    
+    .categories-list {
+        gap: 0.5rem;
+    }
+    
+    .category-chip {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+    
+    .modal-large,
+    .modal-medium {
+        width: 95%;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .complete-order-btn {
+        padding: 0.625rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Small Mobile (below 480px) */
+@media screen and (max-width: 480px) {
+    .main-content {
+        padding: 0.75rem;
+    }
+    
+    .menu-section,
+    .cart-section {
+        padding: 1rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.5rem;
+    }
+    
+    .menu-item {
+        padding: 0.5rem;
+    }
+    
+    .menu-item i {
+        font-size: 1.25rem;
+    }
+    
+    .menu-item h4 {
+        font-size: 0.7rem;
+    }
+    
+    .menu-item .price {
+        font-size: 0.8rem;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .cart-item-info {
+        width: 100%;
+    }
+    
+    .cart-item-total {
+        text-align: left;
+        width: 100%;
+    }
+    
+    .cart-item-quantity {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .payment-methods-inline {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .payment-method-inline {
+        width: 100%;
+    }
+    
+    .summary-row {
+        font-size: 0.8rem;
+    }
+    
+    .summary-row.total {
+        font-size: 1rem;
+    }
+    
+    .customer-select {
+        flex-wrap: wrap;
+    }
+    
+    .customer-select select {
+        min-width: 120px;
+    }
+    
+    .btn {
+        padding: 0.5rem 0.875rem;
+        font-size: 0.8rem;
+    }
+    
+    .category-filters {
+        gap: 0.375rem;
+    }
+    
+    .cat-filter {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+    }
+    
+    .search-box input {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.75rem 0.5rem 2rem;
+    }
+    
+    .orders-table th,
+    .orders-table td {
+        padding: 0.375rem;
+        font-size: 0.7rem;
+    }
+    
+    .toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        text-align: center;
+    }
+}
+
+/* Landscape Mode */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .sidebar {
+        overflow-y: auto;
+    }
+    
+    .cart-items-container {
+        max-height: 30vh;
+    }
+    
+    .menu-grid {
+        max-height: 40vh;
+    }
+    
+    .modal-content {
+        margin: 2% auto;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+}
+
+/* Touch Devices */
+@media (hover: none) and (pointer: coarse) {
+    .btn,
+    .menu-item,
+    .category-chip,
+    .nav-item,
+    .qty-btn,
+    .payment-method-inline,
+    .complete-order-btn {
+        min-height: 44px;
+    }
+    
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+    
+    .qty-btn {
+        min-width: 44px;
+    }
+    
+    .remove-item {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* High DPI Screens */
+@media screen and (min-resolution: 120dpi) {
+    .btn,
+    .menu-item,
+    .cat-filter,
+    .qty-btn {
+        min-height: 36px;
+    }
+}
+
+/* Very Small Devices */
+@media screen and (max-width: 320px) {
+    .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    }
+    
+    .menu-item h4 {
+        font-size: 0.65rem;
+    }
+    
+    .cart-item-name {
+        font-size: 0.8rem;
+    }
+}
+
+/* Print */
+@media print {
+    .sidebar,
+    .top-header,
+    .action-buttons,
+    .btn,
+    .payment-inline,
+    .cart-actions,
+    .customer-section,
+    .order-notes,
+    .mobile-menu-btn,
+    .complete-order-btn,
+    .no-print {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin: 0;
+        padding: 0;
+    }
+    
+    .cart-section {
+        box-shadow: none;
+        padding: 0;
+    }
+    
+    body {
+        background: white;
+    }
+    
+    .receipt-paper {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --light-color: #2c3e50;
+        --white: #34495e;
+        --dark-color: #ecf0f1;
+    }
+    
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    
+    .search-box input,
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        background: #2c3e50;
+        color: var(--dark-color);
+        border-color: #3e5a6f;
+    }
+    
+    .payment-inline {
+        background: #2c3e50;
+    }
+    
+    .payment-method-inline {
+        background: #34495e;
+        border-color: #3e5a6f;
+        color: var(--dark-color);
+    }
+    
+    .orders-table tr:hover {
+        background: #2c3e50;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
